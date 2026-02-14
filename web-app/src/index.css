@@ -221,3 +221,43 @@ button {
   transform: scale(1.2);
   color: #FF69B4;
 }
+
+/* Romantic Photo Animation */
+.romantic-photo-container {
+  position: absolute;
+  top: 55%; /* Centered vertically but slightly lower to accommodate text */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.romantic-photo {
+  max-width: 85vw;
+  max-height: 65vh;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+  animation: fadeIn 2s ease-out, heartbeat 4s infinite ease-in-out;
+  object-fit: cover;
+  border: 5px solid rgba(255, 255, 255, 0.5);
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 50px rgba(255, 105, 180, 0.7);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+  }
+}
+
+/* Adjust text color for better visibility on pink background if needed */
+.success-message {
+  color: #D10056; /* Darker pink/red for better contrast */
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}

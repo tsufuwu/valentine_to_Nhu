@@ -1,84 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import artLoveGif from '../assets/Art Love GIF by Cosytales.gif';
 import animeValGif from '../assets/anime-valentines-day.gif';
 import beMineGif from '../assets/be-mine-valentine.gif';
 import feedingGif from '../assets/feeding-anime-cute.gif';
+import tltnImg from '../assets/TLTN.jpg';
 
 const Sunflower = () => {
-    const canvasRef = useRef<HTMLCanvasElement>(null);
     const [showVideo, setShowVideo] = useState(false);
-
-    useEffect(() => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        // Set canvas size to window size
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        // Animation constants
-        const centerX = canvas.width / 2;
-        const centerY = canvas.height / 2;
-
-        // Draw background
-        ctx.fillStyle = 'black';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-
-
-        // Draw Leaves
-        const drawLeaf = (angle: number) => {
-            ctx.save();
-            ctx.translate(centerX, centerY + 100); // Move down a bit
-            ctx.rotate(angle * Math.PI / 180);
-
-            ctx.beginPath();
-            ctx.fillStyle = '#FFA216';
-            // Simplified leaf shape for canvas
-            ctx.ellipse(0, -100, 30, 100, 0, 0, 2 * Math.PI);
-            ctx.fill();
-            ctx.restore();
-        };
-
-        // Draw multiple leaves
-        for (let i = 0; i < 16; i++) {
-            drawLeaf(i * (360 / 16));
-        }
-
-
-        // Draw Flower Center (Phyllotaxis)
-        const goldenAngle = 137.508;
-        const drawCenter = (i: number) => {
-            if (i > 140) return; // Stop after 140 seeds
-
-            const r = 4 * Math.sqrt(i) * 5; // Scale up for visibility
-            const theta = i * goldenAngle * (Math.PI / 180);
-
-            const x = centerX + r * Math.cos(theta);
-            const y = centerY + r * Math.sin(theta); // Moved up to center of leaves
-
-            ctx.beginPath();
-            ctx.arc(x, y, 4, 0, 2 * Math.PI);
-            ctx.fillStyle = '#8B4513';
-            ctx.fill();
-
-            requestAnimationFrame(() => drawCenter(i + 1));
-        };
-
-        // Start drawing center animation - Delayed by 2s
-        const timer = setTimeout(() => {
-            drawCenter(0);
-        }, 2000); // Wait for text to fade in
-
-        return () => clearTimeout(timer);
-    }, []);
 
     return (
         <div className="sunflower-container">
-            <h1 className="success-message">Hì hì, cảm ơn Yuno ❤️<br />Valentine vui vẻ🌻</h1>
+            <h1 className="success-message">ANh cũng yêu em nhiều, valentine vui vẻ nhé ❤️</h1>
+
+            <div className="romantic-photo-container">
+                <img
+                    src={tltnImg}
+                    alt="Us"
+                    className="romantic-photo"
+                />
+            </div>
 
             {/* Display GIFs around the flower - Sequenced */}
             <img
@@ -146,8 +86,6 @@ const Sunflower = () => {
                     </div>
                 </div>
             )}
-
-            <canvas ref={canvasRef} style={{ position: 'absolute', top: 0, left: 0, zIndex: -1 }} />
         </div>
     );
 };

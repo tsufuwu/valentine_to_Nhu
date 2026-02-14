@@ -25,7 +25,7 @@ const Proposal = ({ onAccept }: ProposalProps) => {
 
     return (
         <div className="proposal-container">
-            <h1 className="title">Yuno có tha thứ cho Tsufu vì đã bảo Yuno ăn nhiều không?</h1>
+            <h1 className="title">Như có yêu Phú nhiều không?</h1>
             <div className="buttons-container">
                 <button
                     className="yes-button glowing-effect"
