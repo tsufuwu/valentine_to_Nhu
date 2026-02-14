@@ -102,19 +102,47 @@ html_content = """
             padding-top: 50px;
         }
         .success-message {
-            color: white;
+            color: #D10056; /* Darker pink/red */
             font-size: 2rem; /* Reduced from 3rem */
             text-align: center;
             z-index: 10;
-            text-shadow: 0 0 10px #FF69B4, 0 0 20px #FF69B4;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
             animation: fadeIn 2s ease-in;
             margin-top: 20px;
         }
-        canvas {
+        
+        /* Romantic Photo Animation */
+        .romantic-photo-container {
             position: absolute;
-            top: 0;
-            left: 0;
-            z-index: -1;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        .romantic-photo {
+            max-width: 85vw;
+            max-height: 65vh;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+            animation: fadeIn 2s ease-out, heartbeat 4s infinite ease-in-out;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+            }
+            50% {
+                transform: scale(1.03);
+                box-shadow: 0 0 50px rgba(255, 105, 180, 0.7);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+            }
         }
         
         /* Animations */
@@ -202,7 +230,7 @@ html_content = """
 
     <!-- Proposal Screen -->
     <div id="proposal-screen">
-        <h1 class="title">Yuno có tha thứ cho Tsufu vì đã bảo Yuno ăn nhiều không?</h1>
+        <h1 class="title">Như có yêu Phú nhiều không?</h1>
         <div class="buttons-container">
             <button id="yes-button" class="glowing-effect" onclick="acceptProposal()">YES</button>
             <button id="no-button" onmouseenter="runAway()" onclick="runAway()">NO</button>
@@ -211,8 +239,13 @@ html_content = """
 
     <!-- Sunflower Screen -->
     <div id="sunflower-screen">
-        <h1 class="success-message">Hì hì, cảm ơn Yuno ❤️<br>Valentine vui vẻ🌻</h1>
-        <canvas id="sunflower-canvas"></canvas>
+        <h1 class="success-message">ANh cũng yêu em nhiều, valentine vui vẻ nhé ❤️</h1>
+        
+        <div class="romantic-photo-container">
+            <img src="https://raw.githubusercontent.com/tsufuwu/valentine_to_Nhu/main/web-app/src/assets/TLTN.jpg" 
+                 alt="Us" 
+                 class="romantic-photo">
+        </div>
         
         <!-- GIFs -->
         <!-- Note: Using raw.githubusercontent.com links -->
@@ -282,61 +315,11 @@ html_content = """
             document.getElementById('sunflower-screen').style.display = 'flex'; // Use flex to center text?
             // Actually sunflower-screen styles: display: none initially.
             
-            // Start sunflower animation
-            setTimeout(startSunflower, 2000); // 2s delay
+            // Start sunflower animation (Just text fadeIn)
+            // setTimeout(startSunflower, 2000); // 2s delay - No longer needed
         }
 
-        // Sunflower Logic
-        function startSunflower() {
-            const canvas = document.getElementById('sunflower-canvas');
-            const ctx = canvas.getContext('2d');
-            
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            
-            const centerX = canvas.width / 2;
-            const centerY = canvas.height / 2;
-            
-            // Background
-            ctx.fillStyle = 'black';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            
-            // Draw Leaves
-            function drawLeaf(angle) {
-                ctx.save();
-                ctx.translate(centerX, centerY + 70); // Moved up (was 100)
-                ctx.rotate(angle * Math.PI / 180);
-                ctx.beginPath();
-                ctx.fillStyle = '#FFA216';
-                ctx.ellipse(0, -90, 25, 90, 0, 0, 2 * Math.PI); // Slightly smaller leaf
-                ctx.fill();
-                ctx.restore();
-            }
-            
-            for(let i=0; i<16; i++) {
-                drawLeaf(i * (360/16));
-            }
-            
-            // Draw Center
-            const goldenAngle = 137.508;
-            function drawCenter(i) {
-                if (i > 140) return;
-                
-                const r = 3.5 * Math.sqrt(i) * 5; // Reduced scale (was 4)
-                const theta = i * goldenAngle * (Math.PI / 180);
-                const x = centerX + r * Math.cos(theta);
-                const y = centerY + r * Math.sin(theta);
-                
-                ctx.beginPath();
-                ctx.arc(x, y, 3, 0, 2 * Math.PI); // Smaller seeds
-                ctx.fillStyle = '#8B4513';
-                ctx.fill();
-                
-                requestAnimationFrame(() => drawCenter(i + 1));
-            }
-            
-            drawCenter(0);
-        }
+        // Sunflower Logic - Removed
 
         // Modal Logic
         function showGift() {
